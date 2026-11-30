@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.tarjeta {
+  padding-top: 8px;
+}
+
+.linea-titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.titulo {
+  margin: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #060830;
+}
+
+/* Lo que le toca: fondo dorado y texto azul noche (DESIGN.md §7.5). */
+.chip-tipo {
+  --mat-chip-elevated-container-color: #ba9b57;
+  --mat-chip-label-text-color: #060830;
+  --mat-chip-outline-width: 0;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.linea {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #060830;
+}
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: rgb(6 8 48 / 60%);
+}
+
+/* Motivo por el que no puede alquilar: bloque con borde azul e icono block. */
+.no-puede {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #060830;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #060830;
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mat-sys-error);
+}
+
+.progreso {
+  --mat-progress-bar-active-indicator-color: #ba9b57;
+  --mat-progress-bar-track-height: 2px;
+  --mat-progress-bar-active-indicator-height: 2px;
+}

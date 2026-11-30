@@ -14,6 +14,10 @@
   }
 </header>
 
+@if (hermano(); as h) {
+  <app-tarjeta-reparto [hermanoId]="h.id" />
+}
+
 <mat-card appearance="outlined" class="tarjeta">
   @if (cargando() || guardando()) {
     <mat-progress-bar mode="indeterminate" class="progreso" />

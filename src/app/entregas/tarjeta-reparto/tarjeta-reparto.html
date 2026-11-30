@@ -1,0 +1,52 @@
+@if (situacion(); as s) {
+  <mat-card appearance="outlined" class="tarjeta">
+    <mat-card-content>
+      <div class="linea-titulo">
+        <h3 class="titulo">Reparto {{ s.repartoAnio }}</h3>
+        @if (textoTipo(); as tipo) {
+          <mat-chip-set aria-label="Lo que le toca">
+            <mat-chip class="chip-tipo">{{ tipo }}</mat-chip>
+          </mat-chip-set>
+        }
+      </div>
+
+      @if (!s.puedeAlquilar) {
+        <div class="no-puede" role="status">
+          <mat-icon>block</mat-icon>
+          <span>{{ s.motivo }}</span>
+        </div>
+      } @else if (s.tipo === 'CAMBIO') {
+        <p class="linea">
+          Ya tiene la túnica <strong>nº {{ s.tunicaActualCodigo }}</strong> de este reparto.
+        </p>
+      } @else {
+        @if (s.tunicaReservadaCodigo || s.tunicaAnteriorCodigo) {
+          <p class="linea">
+            {{ s.tipo === 'RENOVACION' ? 'Su túnica' : 'Su túnica anterior' }}:
+            <strong>nº {{ s.tunicaReservadaCodigo ?? s.tunicaAnteriorCodigo }}</strong>
+            @if (suTunica(); as t) {
+              · {{ t.medidaCm }} + {{ t.dobladilloCm }} = <strong>{{ t.medidaTotalCm }} cm</strong>
+            }
+          </p>
+          @if (s.tunicaReservadaCodigo) {
+            <p class="nota">Reservada en este reparto.</p>
+          } @else if (!s.tunicaAnteriorDisponible) {
+            <p class="nota">Ahora no está libre: habrá que elegir otra.</p>
+          }
+        } @else if (s.tipo === 'NUEVA_ALTA') {
+          <p class="linea">Se le propondrá una túnica según su altura.</p>
+        }
+        @if (!s.tieneTelefono) {
+          <p class="nota">
+            <mat-icon inline>phone_disabled</mat-icon>
+            La ficha no tiene teléfono: se pedirá al entregar la túnica.
+          </p>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+} @else if (error(); as mensaje) {
+  <p class="error" role="alert">{{ mensaje }}</p>
+} @else if (cargando()) {
+  <mat-progress-bar mode="indeterminate" class="progreso" />
+}

@@ -12,6 +12,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Observable, finalize, switchMap } from 'rxjs';
 
 import { AuthService } from '../../auth/auth.service';
+import { TarjetaReparto } from '../../entregas/tarjeta-reparto/tarjeta-reparto';
 import { AvisosService } from '../../comun/avisos/avisos.service';
 import { ConfirmacionService } from '../../comun/confirmacion/confirmacion.service';
 import { aFechaIso, deFechaIso } from '../../comun/fechas-material';
@@ -41,6 +42,7 @@ const CAMPOS_DEL_HERMANO = ['numeroHermano', 'apellidos', 'nombre', 'fechaNacimi
     MatIconModule,
     MatInputModule,
     MatProgressBarModule,
+    TarjetaReparto,
   ],
   templateUrl: './hermano-detalle.html',
   styleUrl: './hermano-detalle.css',
